@@ -26,6 +26,10 @@ def line_ok(text):
         return "line spans more than one line"
     if not GATE_MIN <= len(text) <= GATE_MAX:
         return "line is %d chars, gate is %d-%d" % (len(text), GATE_MIN, GATE_MAX)
+    # The tie-break counts bytes, not characters, so gate on bytes too.
+    # (This line is pure ASCII, so 76 chars == 76 bytes either way.)
+    if not GATE_MIN <= len(text.encode("utf-8")) <= GATE_MAX:
+        return "line is %d bytes, gate is %d-%d" % (len(text.encode("utf-8")), GATE_MIN, GATE_MAX)
     try:
         text.encode("utf-8")
     except UnicodeEncodeError:
